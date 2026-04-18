@@ -1,0 +1,25 @@
+module tb_cpu;
+
+reg [7:0] a, b;
+reg [1:0] op;
+wire [7:0] result;
+
+risc_cpu uut (
+    .a(a),
+    .b(b),
+    .op(op),
+    .result(result)
+);
+
+initial begin
+    a = 10; b = 5;
+
+    op = 2'b00; #10; // ADD
+    op = 2'b01; #10; // SUB
+    op = 2'b10; #10; // AND
+    op = 2'b11; #10; // OR
+
+    #50 $finish;
+end
+
+endmodule
